@@ -93,6 +93,7 @@ def load_sphinx_config_worker(q, confpath, confoverrides, add_defaults):
                 str,
             )
             current_config.add("smv_prefer_remote_refs", False, "html", bool)
+            current_config.add("smv_preprocess_command", "", "html", str)
             current_config.add("smv_prebuild_command", "", "html", str)
             current_config.add("smv_postbuild_command", "", "html", str)
         current_config.pre_init_values()
@@ -300,6 +301,15 @@ def main(argv=None):
             project = sphinx_project.Project(
                 current_sourcedir, source_suffixes
             )
+
+            if config.smv_preprocess_command != "":
+                logger.debug(
+                    "Running preprocess command: %r",
+                    config.smv_preprocess_command,
+                )
+                subprocess.check_call(
+                    config.smv_preprocess_command, cwd=repopath, shell=True
+                )
             metadata[gitref.name] = {
                 "name": gitref.name,
                 "version": current_config.version,
