@@ -209,6 +209,7 @@ def config_inited(app, config):
     config.version = data["version"]
     config.release = data["release"]
     config.rst_prolog = data["rst_prolog"]
+    config.rst_epilog = data["rst_epilog"]
     config.today = old_config.today
     if not config.today:
         config.today = sphinx_i18n.format_date(
